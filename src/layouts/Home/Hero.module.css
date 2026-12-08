@@ -62,12 +62,15 @@
   pointer-events: none;
 }
 
-/* Centered 768px text column, matching every other section on the page */
+/* Centered 768px text column, matching every other section on the page.
+   pointer-events is turned back on here: .inner switches it off so the plant
+   behind it stays hoverable, and that also blocked selecting the copy. */
 .content {
   position: relative;
   z-index: 0;
   max-width: 768px;
   margin: 0 auto;
+  pointer-events: auto;
 }
 
 /* Decorative plant photo — a free-floating element anchored to the
