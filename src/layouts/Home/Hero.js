@@ -43,8 +43,8 @@ const appTiles = [
    sets a 24px gap between them, which a blank line in a pre-wrap block can't
    express — that renders as a full 42px line box. */
 const bodyParagraphs = [
-  'I 🔍 explore, learn, think, build taste, and 🎨 design to shape experiences that help people make decisions faster with a ✨ spark of delight.',
-  "My background in computer science 🎓 taught me to read a problem before reacting to it. To ask what's underneath before deciding what goes on top. I iterate, not to polish, but to 🧪 pressure-test. Somewhere in that process, the right answer usually shows up.",
+  'I explore, learn, think, build taste, and design to shape experiences that help people make decisions faster with a spark of delight.',
+  "My background in computer science taught me to read a problem before reacting to it. To ask what's underneath before deciding what goes on top. I iterate, not to polish, but to pressure-test. Somewhere in that process, the right answer usually shows up.",
 ];
 
 const LinkedInIcon = () => (
