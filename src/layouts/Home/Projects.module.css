@@ -1,186 +1,147 @@
+/* Selected works (Figma 878:4480). Every value comes from the theme tokens;
+   type sizes step down on their own through the responsive token sets. */
+
 .showcase {
-  position: relative;
-  width: 100%;
-  background: #fff;
-
-  /* Section rhythm: see the note on `.hero`. */
-  padding: var(--space4XL) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spaceXL);
 }
 
-@media (--mediaTablet) {
-  .showcase {
-    padding: var(--space2XL) var(--spaceOuter);
-  }
-}
-
-/* Carries the column and the heading-to-content step the title used to own, so
-   the halftone mark and the words move as one block. */
-.sectionHead {
-  max-width: 768px;
-  margin: 0 auto var(--spaceXL);
-}
-
-.sectionTitle {
-  margin: 0;
-  font-family: var(--serifFontStack);
-  font-weight: var(--fontWeightLight);
-  font-size: 24px;
-  font-style: normal;
-  color: rgb(var(--rgbTextMuted));
-  letter-spacing: var(--letterSpacingDefault);
-}
-
-.stage {
-  position: relative;
-  max-width: 768px;
-  margin: 0 auto;
-}
-
-/* Card-to-card and thumb-to-text gaps come from Figma nodes 430:3781 (120px)
-   and 430:3782 / 458:1489 (64px). */
 .list {
   display: flex;
   flex-direction: column;
-  gap: 120px;
+  gap: var(--space4XL);
 }
 
+/* One clickable unit: thumbnail, then tags, title and hook. */
 .card {
   display: flex;
   flex-direction: column;
-  gap: 64px;
-  background: #fff;
+  gap: var(--space2XL);
   text-decoration: none;
   color: inherit;
 }
 
-/* ── Thumbnail ────────────────────────────────────────────────────────── */
-
-.thumb {
-  position: relative;
-  height: 482px;
-  width: 100%;
-  overflow: hidden;
-  border-radius: 24px;
-  background: #fff;
+.card:focus-visible {
+  outline: var(--focusRing);
+  outline-offset: var(--spaceS);
+  border-radius: var(--radiusCard);
 }
 
-/* Both cards compose their thumbnail from a multi-layer Figma frame (gradient
-   plate, mockup phone(s), and other floating art — nodes 545:5425 for the
-   mutual-dashboard card, 570:16307 for the ET Money card). Reproducing those
-   stacks in CSS would be several assets plus rotate/skew/scale math that
-   drifts the moment the art changes, so each ships as one flat 2x export of
-   the exact plate and fills the thumb edge to edge. */
-.thumbFlat {
-  position: absolute;
-  inset: 0;
+/* ── Thumbnail + meta chip ────────────────────────────────────────────── */
+
+/* 768 × 482 in the frame; held to that ratio at every width. */
+.thumb {
+  position: relative;
+  aspect-ratio: 768 / 482;
+  overflow: hidden;
+  border-radius: var(--radiusCard);
+  background: rgb(var(--rgbAccentSoft));
+}
+
+.thumbImage {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform var(--durationL) var(--bezierFastoutSlowin);
 }
 
-/* ── Text content ─────────────────────────────────────────────────────── */
+.card:hover .thumbImage {
+  transform: scale(1.015);
+}
+
+@media (--mediaReduceMotion) {
+  .thumbImage {
+    transition: none;
+  }
+}
+
+.meta {
+  position: absolute;
+  top: var(--chipInset);
+  left: var(--chipInset);
+  padding: var(--chipPaddingY) var(--spaceML);
+  border-radius: var(--radiusPill);
+  background: rgb(var(--rgbSurface));
+  box-shadow: var(--shadowChip);
+  font-family: var(--fontStack);
+  font-size: var(--fontSizeBodyS);
+  line-height: normal;
+  letter-spacing: var(--letterSpacingTight);
+  color: rgb(var(--rgbTextPrimary));
+}
+
+/* ── Text ─────────────────────────────────────────────────────────────── */
 
 .content {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 0;
+  gap: var(--spaceML);
 }
 
 .tags {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--spaceS);
 }
 
 .tag {
-  background: #eef1fc;
-  padding: 4px 12px;
-  border-radius: 100px;
+  padding: var(--spaceXS) var(--spaceM);
+  border-radius: var(--radiusPill);
+  background: rgb(var(--rgbAccentSoft));
   font-family: var(--fontStack);
   font-weight: var(--fontWeightMedium);
-  font-size: 13px;
+  font-size: var(--fontSizeOverline);
+  line-height: normal;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letterSpacingOverline);
   color: rgb(var(--rgbAccent));
 }
 
 .textBlock {
   display: flex;
   flex-direction: column;
-  gap: var(--spaceM);
+  gap: var(--spaceS);
 }
 
-/* Both card titles share one treatment in Figma (nodes 430:3784 and
-   458:1496): Season Serif SemiBold 24px in the accent blue, tracking
-   0.576px/24px = 0.024em. The earlier per-card Regular/near-black split is
-   gone from the design. */
 .title {
   margin: 0;
   font-family: var(--serifFontStack);
   font-weight: var(--fontWeightSemiBold);
-  font-size: 24px;
-  line-height: 1.5;
-  letter-spacing: 0.024em;
+  font-size: var(--fontSizeCardTitle);
+  line-height: var(--lineHeightTitle);
+  letter-spacing: var(--letterSpacingTitle);
   color: rgb(var(--rgbAccent));
-  font-style: normal;
 }
 
 .hook {
   margin: 0;
   font-family: var(--fontStack);
   font-weight: var(--fontWeightRegular);
-  font-size: 24px;
-  line-height: 1.5;
-  letter-spacing: var(--letterSpacingDefault);
-  color: rgb(var(--rgbTextSecondary));
-}
-
-@media (--mediaTablet) {
-  .list {
-    gap: 80px;
-  }
-
-  .card {
-    gap: 40px;
-  }
-
-  .thumb {
-    height: 380px;
-  }
-
-  .content {
-    padding: 0;
-  }
+  font-size: var(--fontSizeBodyL);
+  line-height: normal;
+  letter-spacing: var(--letterSpacingBody);
+  color: rgb(var(--rgbTextPrimary));
 }
 
 @media (--mediaMobile) {
   .list {
-    gap: 56px;
+    gap: var(--space3XL);
   }
 
   .card {
     gap: var(--spaceL);
   }
 
-  .thumb {
-    height: 260px;
-    border-radius: 18px;
-  }
-
-  .title {
-    font-size: 20px;
-  }
-
-  .hook {
-    font-size: 17px;
-  }
-
-  .tag {
-    font-size: 11px;
-  }
-
   .content {
-    gap: var(--spaceS);
-    padding: 0;
+    gap: var(--spaceM);
+  }
+
+  .meta {
+    top: var(--spaceM);
+    left: var(--spaceM);
+    padding: var(--spaceS) var(--spaceM);
+    font-size: var(--fontSizeBodyXS);
   }
 }

@@ -1,4 +1,5 @@
 import { tokenStyles } from 'components/ThemeProvider';
+import { loaderSeenScript } from 'components/Loader';
 import { Head, Html, Main, NextScript } from 'next/document';
 
 export default function Document() {
@@ -20,9 +21,22 @@ export default function Document() {
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
 
-        <link rel="preload" href="/fonts/ClashGrotesk-Regular.woff2" as="font" type="font/woff2" crossOrigin="true" />
-        <link rel="preload" href="/fonts/SeasonSerif-TRIAL-Medium.woff2" as="font" type="font/woff2" crossOrigin="true" />
+        <link
+          rel="preload"
+          href="/fonts/ClashGrotesk-Regular.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="true"
+        />
+        <link
+          rel="preload"
+          href="/fonts/SeasonSerif-TRIAL-Medium.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="true"
+        />
         <style dangerouslySetInnerHTML={{ __html: tokenStyles }} />
+        <script dangerouslySetInnerHTML={{ __html: loaderSeenScript }} />
       </Head>
       <body tabIndex={-1}>
         <Main />

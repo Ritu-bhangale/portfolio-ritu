@@ -1,1 +1,1 @@
-export { Loader } from './Loader';
+export { LOADER_SEEN_KEY, Loader, loaderSeenScript } from './Loader';

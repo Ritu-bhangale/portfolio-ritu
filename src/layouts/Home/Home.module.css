@@ -2,14 +2,33 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  background: #fff;
+  background: rgb(var(--rgbBackground));
   overflow: clip;
+}
+
+/* One column for every section after the hero, --sectionGap apart and
+   above the footer. The hero keeps its own bottom padding, so the column
+   only adds what is left of the gap. */
+.column {
+  box-sizing: content-box;
+  max-width: var(--columnWidth);
+  margin: calc(var(--sectionGap) - var(--space4XL)) auto 0;
+  padding: 0 var(--columnGutter) var(--sectionGap);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sectionGap);
+}
+
+/* Below the tablet breakpoint the hero's bottom padding drops to --space2XL. */
+@media (--mediaTablet) {
+  .column {
+    margin-top: calc(var(--sectionGap) - var(--space2XL));
+  }
 }
 
 @media (--mediaMobile) {
   .pageLayer {
-    border-bottom-left-radius: 28px;
-    border-bottom-right-radius: 28px;
+    border-bottom-left-radius: var(--radiusXL);
+    border-bottom-right-radius: var(--radiusXL);
   }
 }
-

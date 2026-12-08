@@ -4,7 +4,7 @@ import 'layouts/App/global.css';
 import { ThemeProvider } from 'components/ThemeProvider';
 import { tokens } from 'components/ThemeProvider/theme';
 import { VisuallyHidden } from 'components/VisuallyHidden';
-import { Loader } from 'components/Loader';
+import { LOADER_SEEN_KEY, Loader } from 'components/Loader';
 import { AnimatePresence, LazyMotion, domAnimation, m } from 'framer-motion';
 import { useFoucFix } from 'hooks';
 import styles from 'layouts/App/App.module.css';
@@ -13,19 +13,11 @@ import Head from 'next/head';
 import Script from 'next/script';
 import { useRouter } from 'next/router';
 import { Fragment, createContext, useEffect, useReducer, useState } from 'react';
+import { getSeasonIndex } from 'utils/season';
 import { msToNum } from 'utils/style';
 import { ScrollRestore } from '../layouts/App/ScrollRestore';
 
 export const AppContext = createContext({});
-
-function getSeasonIndexFromMonth() {
-  const month = new Date().getMonth() + 1;
-
-  if (month >= 3 && month <= 6) return 0;
-  if (month >= 7 && month <= 9) return 1;
-  if (month >= 10 && month <= 11) return 2;
-  return 3;
-}
 
 const App = ({ Component, pageProps }) => {
   const [state, dispatch] = useReducer(reducer, initialState);
@@ -35,24 +27,21 @@ const App = ({ Component, pageProps }) => {
 
   useEffect(() => {
     if (state.seasonIndex === null) {
-      dispatch({ type: 'setSeason', value: getSeasonIndexFromMonth() });
+      dispatch({ type: 'setSeason', value: getSeasonIndex() });
     }
   }, [state.seasonIndex]);
 
+  // The splash plays once per visitor. It is marked as seen the moment it
+  // starts, so leaving for another page mid-splash never replays it.
   useEffect(() => {
-    const hasSeenLoader = localStorage.getItem('portfolioLoaderSeen');
-
-    if (hasSeenLoader) {
-      // Loader already shown before, skip it
+    if (localStorage.getItem(LOADER_SEEN_KEY)) {
       setIsLoading(false);
-    } else {
-      // First visit, show loader
-      const timer = setTimeout(() => {
-        setIsLoading(false);
-        localStorage.setItem('portfolioLoaderSeen', 'true');
-      }, 2400);
-      return () => clearTimeout(timer);
+      return undefined;
     }
+
+    localStorage.setItem(LOADER_SEEN_KEY, 'true');
+    const timer = setTimeout(() => setIsLoading(false), 2400);
+    return () => clearTimeout(timer);
   }, []);
 
   return (

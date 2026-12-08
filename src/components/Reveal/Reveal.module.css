@@ -1,0 +1,56 @@
+/* Scroll reveals, from the "Home – delight" reference. Each block of a section
+   rises into place as it enters the viewport, staggered by --revealDelay; the
+   section's halftone icon pops in a beat later and wiggles on hover. */
+
+.reveal {
+  --revealRise: 36px;
+
+  opacity: 0;
+  transform: translateY(var(--revealRise));
+  transition: opacity var(--durationL) var(--bezierOutQuint),
+    transform var(--durationXL) var(--bezierOutQuint);
+  transition-delay: var(--revealDelay, 0s);
+}
+
+.in {
+  opacity: 1;
+  transform: none;
+}
+
+.icon {
+  --iconPopDelay: 0.15s;
+
+  opacity: 0;
+  transform: scale(0.4) rotate(-20deg);
+  transition: transform var(--durationL) var(--bezierSpring), opacity var(--durationM);
+  transition-delay: calc(var(--revealDelay, 0s) + var(--iconPopDelay));
+}
+
+.in .icon {
+  opacity: 1;
+  transform: none;
+}
+
+.icon:hover {
+  animation: wiggle var(--durationL) ease-in-out;
+}
+
+@keyframes wiggle {
+  25% {
+    transform: rotate(-10deg);
+  }
+
+  75% {
+    transform: rotate(8deg);
+  }
+}
+
+@media (--mediaReduceMotion) {
+  .reveal,
+  .icon {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+}

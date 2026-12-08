@@ -1,12 +1,12 @@
 import { Footer } from 'components/Footer';
 import { Meta } from 'components/Meta';
 import { StructuredData, personSchema } from 'components/StructuredData';
+import { useReveal } from 'components/Reveal';
 import { useRef } from 'react';
-import { CSE } from './CSE';
-import { FunSection } from './FunSection';
 import { Hero } from './Hero';
+import { Journal } from './Journal';
 import { Projects } from './Projects';
-// import { Teaser } from './Teaser'; // PAUSED — Design gallery section, off for now
+import { WorkGallery } from './WorkGallery';
 import { useScrollTracking } from 'hooks/useScrollTracking';
 import styles from './Home.module.css';
 
@@ -18,24 +18,35 @@ const OG_IMAGE_ALT =
 export const Home = () => {
   const introRef = useRef();
   const projectsRef = useRef();
-  const cseRef = useRef();
+  const galleryRef = useRef();
   const funRef = useRef();
 
   // Track when user scrolls to sections
-  useScrollTracking(cseRef, 'CSE Section');
+  useScrollTracking(galleryRef, 'Work Gallery Section');
   useScrollTracking(funRef, 'Fun Section');
+
+  // Each section below the hero rises into view block by block.
+  useReveal(projectsRef);
+  useReveal(galleryRef);
+  useReveal(funRef);
 
   return (
     <>
-      <Meta title="Product Designer" description={DESCRIPTION} ogImageAlt={OG_IMAGE_ALT} />
+      <Meta
+        title="Product Designer"
+        description={DESCRIPTION}
+        ogImageAlt={OG_IMAGE_ALT}
+      />
       <StructuredData id="person" data={personSchema({ description: DESCRIPTION })} />
 
       <div className={styles.pageLayer}>
         <Hero id="intro" sectionRef={introRef} />
-        <Projects id="projects" sectionRef={projectsRef} />
-        {/* <Teaser /> PAUSED — Design gallery section, off for now */}
-        <CSE id="cse" sectionRef={cseRef} />
-        <FunSection id="fun" sectionRef={funRef} />
+        {/* Every section below sits in one 768px column, 160px apart. */}
+        <div className={styles.column}>
+          <Projects id="projects" sectionRef={projectsRef} />
+          <WorkGallery id="gallery" sectionRef={galleryRef} />
+          <Journal id="fun" sectionRef={funRef} />
+        </div>
       </div>
       <Footer className={styles.footer} />
     </>

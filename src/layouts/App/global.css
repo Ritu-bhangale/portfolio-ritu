@@ -301,11 +301,12 @@ a[aria-label='Menu'],
   display: none !important;
 }
 
-/* Hide the native OS cursor over CursorTooltip targets so only its custom
-   arrow shows, matching Figma's own quick-chat cursor. Fine-pointer only —
-   touch devices never render the custom cursor in the first place. */
+/* Hide the native OS cursor only on the CursorTooltip target whose custom
+   arrow is currently drawn (CursorTooltip sets data-cursor-live). Hiding it on
+   every target left no cursor at all whenever the custom one was not shown,
+   e.g. after a scroll. Fine-pointer only. */
 @media (--mediaNoTouch) {
-  [data-cursor-tooltip] {
+  [data-cursor-tooltip][data-cursor-live] {
     cursor: none;
   }
 }

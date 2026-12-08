@@ -7,3 +7,5 @@ export * from './useLocalStorage';
 export * from './useParallax';
 export * from './useScrollToHash';
 export * from './useSeasonalHoverEffect';
+export * from './useFitScale';
+export * from './useElementWidth';

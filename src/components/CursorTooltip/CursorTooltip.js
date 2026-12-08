@@ -12,13 +12,15 @@ import styles from './CursorTooltip.module.css';
        <a data-cursor-tooltip="Read more" href="…">…</a>
      </CursorTooltip>
 
-   Scoping the listeners to the container (rather than the document) keeps two
-   sections from fighting over one global tooltip, and keeps mousemove work off
-   the page when the pointer is nowhere near a target. */
+   Each instance only reacts to targets inside its own container, so two
+   sections never fight over one tooltip. The pointer is tracked on the window
+   so that scrolling a card under a still pointer shows the cursor right away. */
 
 const TARGET_ATTR = 'data-cursor-tooltip';
 // Color variant for the pill — 'green' | 'blue' | 'grey' (see CursorTooltip.module.css).
 const TONE_ATTR = 'data-cursor-tooltip-tone';
+// Set on the target while its custom arrow is drawn.
+const LIVE_ATTR = 'data-cursor-live';
 
 // The pill's offset from the arrow now lives entirely in CSS (`.tooltip`'s
 // own top/left); only the edge-clamp margin is still needed here.
@@ -67,55 +69,62 @@ export const CursorTooltip = ({ as: Component = 'div', children, ...rest }) => {
     if (!scope || !supportsHover()) return undefined;
 
     let currentTarget = null;
+    let pointer = null; // last known pointer position, in viewport px
 
-    const clear = () => {
-      if (!currentTarget) return;
-      currentTarget = null;
-      setActive(null);
-    };
-
-    const handleOver = event => {
-      const target = event.target?.closest?.(`[${TARGET_ATTR}]`);
-      if (!target || !scope.contains(target) || target === currentTarget) return;
-
+    // The native cursor is hidden only on the target whose custom arrow is
+    // drawn (see the data-cursor-live rule in global.css), so there is never a
+    // moment with no cursor at all.
+    const setTarget = target => {
+      if (target === currentTarget) return;
+      currentTarget?.removeAttribute(LIVE_ATTR);
       currentTarget = target;
-      idRef.current += 1;
 
+      if (!target) {
+        setActive(null);
+        return;
+      }
+
+      target.setAttribute(LIVE_ATTR, '');
+      idRef.current += 1;
       setActive({
         id: idRef.current,
         label: target.getAttribute(TARGET_ATTR),
         tone: target.getAttribute(TONE_ATTR) || 'grey',
-        x: event.clientX,
-        y: event.clientY,
+        x: pointer.x,
+        y: pointer.y,
       });
     };
 
-    const handleOut = event => {
-      // Moving between a target's own children still fires mouseout; only a
-      // relatedTarget outside the current card counts as a real leave.
-      const next = event.relatedTarget;
-      if (currentTarget && next && currentTarget.contains(next)) return;
-      clear();
+    const targetAt = (x, y) => {
+      const target = document.elementFromPoint(x, y)?.closest?.(`[${TARGET_ATTR}]`);
+      return target && scope.contains(target) ? target : null;
     };
 
     const handleMove = event => {
-      if (!currentTarget) return;
-      place(event.clientX, event.clientY);
+      pointer = { x: event.clientX, y: event.clientY };
+      setTarget(targetAt(pointer.x, pointer.y));
+      if (currentTarget) place(pointer.x, pointer.y);
     };
 
-    scope.addEventListener('mouseover', handleOver);
-    scope.addEventListener('mouseout', handleOut);
-    scope.addEventListener('mousemove', handleMove);
-    // Safety nets: scrolling or tabbing away can strand the pill on screen.
-    window.addEventListener('blur', clear);
-    window.addEventListener('scroll', clear, { passive: true });
+    const handleLeave = () => setTarget(null);
+
+    /* Scrolling moves cards under a still pointer without any mouse event, so
+       re-check what is under the pointer instead of dropping the cursor. */
+    const handleScroll = () => {
+      if (pointer) setTarget(targetAt(pointer.x, pointer.y));
+    };
+
+    window.addEventListener('mousemove', handleMove, { passive: true });
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    document.documentElement.addEventListener('mouseleave', handleLeave);
+    window.addEventListener('blur', handleLeave);
 
     return () => {
-      scope.removeEventListener('mouseover', handleOver);
-      scope.removeEventListener('mouseout', handleOut);
-      scope.removeEventListener('mousemove', handleMove);
-      window.removeEventListener('blur', clear);
-      window.removeEventListener('scroll', clear);
+      currentTarget?.removeAttribute(LIVE_ATTR);
+      window.removeEventListener('mousemove', handleMove);
+      window.removeEventListener('scroll', handleScroll);
+      document.documentElement.removeEventListener('mouseleave', handleLeave);
+      window.removeEventListener('blur', handleLeave);
     };
   }, [place]);
 

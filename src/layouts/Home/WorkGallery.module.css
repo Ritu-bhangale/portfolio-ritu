@@ -1,0 +1,215 @@
+/* Work gallery (Figma 878:3877). Sizes, gaps and opacities are from Figma;
+   colours, type, radii, shadows and easing are theme tokens. Card positions
+   are set by useGalleryMotion from galleryLayout(). */
+
+.gallery {
+  /* Figma "Gallery carousel": 44 above the row, 80 between row and shelf. */
+  --carouselTop: 44px;
+  --shelfGap: 80px;
+  --shelfWidth: 360px;
+  --captionGap: 30px;
+  --farOpacity: 0.55; /* cards beyond the two visible neighbours */
+
+  /* Motion (interaction reference). */
+  --moveDuration: 0.75s;
+  --fadeDuration: 0.6s;
+  --frameDuration: 0.5s;
+  --captionDuration: 0.3s;
+  --captionDelay: 0.5s;
+  --captionGapClosed: 14px;
+  --captionRise: 6px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--spaceXL);
+  padding-block: var(--sectionPadding);
+}
+
+.carousel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--shelfGap);
+  padding-top: var(--carouselTop);
+}
+
+/* Height comes from galleryLayout(): the cards inside are positioned. */
+.row {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ── Cards ────────────────────────────────────────────────────────────── */
+
+.card {
+  position: absolute;
+  z-index: 2;
+  cursor: pointer;
+  transition: left var(--moveDuration) var(--bezierInOutCubic),
+    top var(--moveDuration) var(--bezierInOutCubic),
+    width var(--moveDuration) var(--bezierInOutCubic),
+    height var(--moveDuration) var(--bezierInOutCubic), opacity var(--fadeDuration);
+}
+
+.open {
+  z-index: 5;
+}
+
+.dim {
+  opacity: var(--farOpacity);
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--radiusS);
+  background: rgb(var(--rgbPlaceholder));
+  box-shadow: var(--shadowCard);
+  transition: box-shadow var(--frameDuration), border-radius var(--frameDuration);
+}
+
+.open .frame {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.media video,
+.media img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(var(--zoom, 1));
+  transition: transform var(--moveDuration) var(--bezierInOutCubic);
+}
+
+.open .media video,
+.open .media img {
+  transform: none;
+}
+
+/* Poster while closed, cross-fading to the open media. */
+.media .poster,
+.media .openMedia {
+  transform: none;
+  transition: opacity var(--frameDuration);
+}
+
+.openMedia,
+.open .poster {
+  opacity: 0;
+}
+
+.open .openMedia {
+  opacity: 1;
+}
+
+/* ── Caption ──────────────────────────────────────────────────────────── */
+
+.caption {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spaceHairline);
+  margin: var(--captionGapClosed) 0 0;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(var(--captionRise));
+  transition: opacity var(--captionDuration), transform var(--captionDuration);
+  pointer-events: none;
+}
+
+.open .caption {
+  margin-top: var(--captionGap);
+  opacity: 1;
+  transform: none;
+  transition-delay: var(--captionDelay);
+}
+
+.title {
+  font-family: var(--serifFontStack);
+  font-weight: var(--fontWeightRegular);
+  font-size: var(--fontSizeCaption);
+  line-height: normal;
+  color: rgb(var(--rgbInk));
+}
+
+.company {
+  font-family: var(--fontStack);
+  font-size: var(--fontSizeOverline);
+  line-height: normal;
+  color: rgb(var(--rgbTextCaption));
+}
+
+/* ── Edge fades: only while every card is closed ──────────────────────── */
+
+.fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 6;
+  width: var(--space2XL);
+  pointer-events: none;
+  transition: opacity var(--durationM);
+}
+
+.fadeLeft {
+  left: 0;
+  background: linear-gradient(
+    90deg,
+    rgb(var(--rgbBackground)),
+    rgb(var(--rgbBackground) / 0)
+  );
+}
+
+.fadeRight {
+  right: 0;
+  background: linear-gradient(
+    270deg,
+    rgb(var(--rgbBackground)),
+    rgb(var(--rgbBackground) / 0)
+  );
+}
+
+.row[data-open] .fade {
+  opacity: 0;
+}
+
+/* ── Shelf ────────────────────────────────────────────────────────────── */
+
+/* Figma frames the shelf 360 × 148 and crops the image's empty top. */
+.shelf {
+  display: block;
+  width: min(var(--shelfWidth), 100%);
+  aspect-ratio: 360 / 148;
+  object-fit: cover;
+  object-position: center bottom;
+  pointer-events: none;
+}
+
+@media (--mediaReduceMotion) {
+  .card,
+  .frame,
+  .media video,
+  .media img,
+  .caption,
+  .fade {
+    transition: none;
+  }
+}

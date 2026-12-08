@@ -5,7 +5,7 @@
   align-items: center;
   justify-content: center;
   z-index: 999;
-  background: linear-gradient(106deg, #DFF4FF -6.24%, #FFF 47.08%, #FBF8DD 109.28%);
+  background: linear-gradient(106deg, #dff4ff -6.24%, #fff 47.08%, #fbf8dd 109.28%);
 }
 
 @keyframes fillProgress {
@@ -73,7 +73,7 @@
   font-weight: 300;
   line-height: 150%;
   letter-spacing: 0.24px;
-  color: #4D4D4D;
+  color: #4d4d4d;
   margin: 0;
   text-align: center;
 }
@@ -91,4 +91,9 @@
     -webkit-text-fill-color: #1a1a1a;
     color: #1a1a1a;
   }
+}
+
+/* Returning visitors: hidden before first paint (see loaderSeenScript). */
+:global(html[data-loader-seen]) .loader {
+  display: none;
 }

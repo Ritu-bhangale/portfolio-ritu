@@ -1,6 +1,5 @@
 import { classes } from 'utils/style';
 import camera from 'assets/shared/icons/icon-camera.png';
-import code from 'assets/shared/icons/icon-code.png';
 import works from 'assets/shared/icons/icon-works.png';
 import gallery from 'assets/shared/icons/icon-gallery.png';
 import styles from './SectionIcon.module.css';
@@ -9,7 +8,7 @@ import styles from './SectionIcon.module.css';
 // imports resolve to a bare url string. Same helper Hero.js and FunSection.js use.
 const imgSrc = img => img?.src || img;
 
-const ICONS = { camera, code, works, gallery };
+const ICONS = { camera, works, gallery };
 
 /**
  * The small halftone mark that sits directly above a home-page section title.
@@ -24,7 +23,6 @@ const ICONS = { camera, code, works, gallery };
  * Sources are free-licence Unsplash photos:
  *   camera  — Canon Canonet rangefinder, photo-1603208234872-619ffa1209cb
  *   works   — an app open in someone's hand, photo-1554672408-730436b60dde
- *   code    — a laptop running an editor, photo-1672309046475-4cce2039f342
  *   gallery — a shipped dashboard app on a phone, screens live in the
  *             background, photo-1551650975-87deedd944c3
  *

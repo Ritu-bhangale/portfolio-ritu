@@ -1,0 +1,20 @@
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spaceS);
+}
+
+.head .icon {
+  margin: 0;
+}
+
+/* Season Serif Light 24 / 1.5, muted grey, default tracking. */
+.title {
+  margin: 0;
+  font-family: var(--serifFontStack);
+  font-weight: var(--fontWeightLight);
+  font-size: var(--fontSizeSectionTitle);
+  line-height: var(--lineHeightTitle);
+  letter-spacing: var(--letterSpacingDefault);
+  color: rgb(var(--rgbTextMuted));
+}

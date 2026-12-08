@@ -1,0 +1,201 @@
+/* Things I do for fun (Figma 878:4355). The strip is a 768 × 600 design stage
+   scaled as one piece (Journal.js), so type and sizes inside it are fixed
+   design px declared here once; colours, radii and shadows use theme tokens. */
+
+@font-face {
+  font-family: Caveat;
+  src: url('/fonts/Caveat-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+.journal {
+  --stageTextSize: 20px;
+  --stageTextLeading: 33px;
+  --stageTextWidth: 277px;
+  --noteLeading: 25px;
+  --edgeFade: 88px;
+  --gridCell: 24px;
+  --gridBleed: calc(var(--sectionGap) / 2); /* how far the grid runs past the section */
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spaceXL);
+}
+
+/* Graph-paper backdrop: hairline grid lines with a darker plus mark on every
+   crossing, running the full width of the page behind the section and fading
+   out above and below it. A data URI cannot read custom properties, so the
+   tile repeats two theme colours by value: grid lines --rgbBackgroundAlt
+   (#F5F5F5), plus marks --rgbStroke (#DEDEDE). */
+.journal::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--gridBleed) * -1);
+  bottom: calc(var(--gridBleed) * -1);
+  left: 50%;
+  z-index: -1;
+  width: 100vw;
+  transform: translateX(-50%);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M12.5 0v24M0 12.5h24' stroke='%23f5f5f5'/%3E%3Cpath d='M12.5 10v5M10 12.5h5' stroke='%23dedede'/%3E%3C/svg%3E");
+  background-size: var(--gridCell) var(--gridCell);
+  background-position: center top;
+  mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent);
+  pointer-events: none;
+}
+
+/* ── Viewport ─────────────────────────────────────────────────────────── */
+
+.fit {
+  position: relative;
+}
+
+.viewport {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  background: rgb(var(--rgbBackground));
+  transform-origin: 0 0;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.viewport[data-dragging] {
+  cursor: grabbing;
+}
+
+.track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: var(--edgeFade);
+  pointer-events: none;
+}
+
+.fadeLeft {
+  left: 0;
+  background: linear-gradient(
+    90deg,
+    rgb(var(--rgbBackground)),
+    rgb(var(--rgbBackground) / 0)
+  );
+}
+
+.fadeRight {
+  right: 0;
+  background: linear-gradient(
+    270deg,
+    rgb(var(--rgbBackground)),
+    rgb(var(--rgbBackground) / 0)
+  );
+}
+
+/* ── Collage ──────────────────────────────────────────────────────────── */
+
+.photo {
+  position: absolute;
+  margin: 0;
+  padding: var(--spaceXS);
+  border-radius: var(--radiusS);
+  background: rgb(var(--rgbBackground));
+  box-shadow: var(--shadowPhoto);
+  transform: rotate(var(--tilt));
+  transition: transform var(--durationL) var(--bezierOutQuint);
+}
+
+.photo:hover {
+  z-index: 5;
+}
+
+.photo img,
+.clip {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radiusXS);
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+/* The clip sits exactly over the still, inside the frame padding. */
+.clip {
+  position: absolute;
+  top: var(--spaceXS);
+  left: var(--spaceXS);
+  width: calc(100% - 2 * var(--spaceXS));
+  height: calc(100% - 2 * var(--spaceXS));
+  animation: clipIn var(--durationS) ease both;
+}
+
+@keyframes clipIn {
+  from {
+    opacity: 0;
+  }
+}
+
+.paragraph {
+  position: absolute;
+  width: var(--stageTextWidth);
+  margin: 0;
+  font-family: var(--fontStack);
+  font-weight: var(--fontWeightRegular);
+  font-size: var(--stageTextSize);
+  line-height: var(--stageTextLeading);
+  letter-spacing: var(--letterSpacingSnug);
+  color: rgb(var(--rgbInk));
+}
+
+.note {
+  position: absolute;
+  margin: 0;
+  font-family: Caveat, cursive;
+  font-size: var(--stageTextSize);
+  line-height: var(--noteLeading);
+  white-space: nowrap;
+  color: rgb(var(--rgbNameBlue));
+  pointer-events: none;
+}
+
+.doodle,
+.drawing {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* The trails are the paper plane's dotted flight path. */
+.trail path {
+  fill: none;
+  stroke: rgb(var(--rgbTrail));
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1 8;
+}
+
+.plane path {
+  fill: rgb(var(--rgbBackground));
+  stroke: rgb(var(--rgbDoodle));
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (--mediaReduceMotion) {
+  .photo,
+  .clip {
+    transition: none;
+  }
+}

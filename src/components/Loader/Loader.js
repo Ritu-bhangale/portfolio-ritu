@@ -3,6 +3,15 @@ import { getSeasonTheme } from 'utils/season';
 import { m } from 'framer-motion';
 import styles from './Loader.module.css';
 
+// localStorage flag: the splash plays once per visitor, never between pages.
+export const LOADER_SEEN_KEY = 'portfolioLoaderSeen';
+
+/* Runs inline in <head> before first paint. Every page is static HTML that
+   ships with the splash in it, so a returning visitor must be marked before
+   the browser paints, not after React hydrates, or the splash flashes on
+   every navigation. Loader.module.css hides it for html[data-loader-seen]. */
+export const loaderSeenScript = `try{if(localStorage.getItem('${LOADER_SEEN_KEY}'))document.documentElement.setAttribute('data-loader-seen','')}catch(e){}`;
+
 export const Loader = ({ isVisible }) => {
   const { seasonIndex } = useAppContext();
   const season = getSeasonTheme(seasonIndex);
@@ -49,7 +58,13 @@ export const Loader = ({ isVisible }) => {
           animate={isVisible ? { opacity: 1 } : { opacity: 0 }}
           transition={{ delay: 0.3, duration: 0.4 }}
         >
-          loading in <span className={styles.season}>{season.label}</span> {season.glyph}
+          loading in{' '}
+          {/* The static HTML is built ahead of time, so its season can be stale;
+              the client swaps in today's season straight after hydrating. */}
+          <span className={styles.season} suppressHydrationWarning>
+            {season.label}
+          </span>{' '}
+          {season.glyph}
         </m.p>
       </div>
     </m.div>

@@ -5,6 +5,9 @@ const baseTokens = {
   rgbBlack: '0 0 0',
   rgbWhite: '255 255 255',
   bezierFastoutSlowin: 'cubic-bezier(0.4, 0.0, 0.2, 1)',
+  bezierInOutCubic: 'cubic-bezier(0.65, 0, 0.35, 1)',
+  bezierOutQuint: 'cubic-bezier(0.22, 1, 0.36, 1)',
+  bezierSpring: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
   durationXS: '200ms',
   durationS: '300ms',
   durationM: '400ms',
@@ -15,6 +18,11 @@ const baseTokens = {
   fontStack: `'Clash Grotesk', var(--systemFontStack)`,
   serifFontStack: `'Season Serif', Georgia, serif`,
   letterSpacingDefault: '0.012em',
+  letterSpacingTitle: '0.024em',
+  letterSpacingOverline: '0.034em',
+  letterSpacingBody: '0.004em',
+  letterSpacingTight: '-0.01em',
+  letterSpacingSnug: '-0.0125em',
   monoFontStack:
     'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace',
   japaneseFontStack:
@@ -36,6 +44,10 @@ const baseTokens = {
   fontSizeBodyM: pxToRem(20),
   fontSizeBodyS: pxToRem(14),
   fontSizeBodyXS: pxToRem(12),
+  fontSizeOverline: pxToRem(13),
+  fontSizeCardTitle: pxToRem(24),
+  fontSizeCaption: pxToRem(22),
+  fontSizeSectionTitle: pxToRem(24),
   lineHeightTitle: '1.5',
   lineHeightTitleTight: '1.25',
   lineHeightBody: '1.5', // 150%
@@ -44,16 +56,29 @@ const baseTokens = {
   maxWidthL: '1096px',
   maxWidthXL: '1680px',
   spaceOuter: '240px',
+  spaceHairline: '3px',
   spaceXS: '4px',
   spaceS: '8px',
   spaceM: '12px',
+  spaceML: '16px',
   spaceL: '24px',
   spaceXL: '32px',
   space2XL: '48px',
   space3XL: '60px',
   space4XL: '120px',
   space5XL: '240px',
+  radiusXS: '4px',
+  radiusS: '8px',
   radiusM: '24px',
+  radiusXL: '28px',
+  focusRing: '2px solid rgb(var(--rgbAccent))',
+  columnWidth: '768px', // the home page's single content column
+  columnGutter: '24px',
+  sectionGap: '160px', // between home page sections
+  sectionPadding: '80px', // inner top and bottom padding of a padded section
+  radiusCard: '20px',
+  chipInset: '20px', // chip offset from a thumbnail's corner
+  chipPaddingY: '10px',
   radiusPill: '9999px',
   zIndex0: 0,
   zIndex1: 4,
@@ -85,6 +110,7 @@ const tokensLaptop = {
 };
 
 const tokensTablet = {
+  sectionGap: '128px',
   fontSizeH0: pxToRem(72),
   fontSizeH1: pxToRem(60),
   fontSizeH2: pxToRem(48),
@@ -96,6 +122,9 @@ const tokensTablet = {
 
 const tokensMobile = {
   spaceOuter: '24px',
+  sectionGap: '96px',
+  columnGutter: '16px',
+  fontSizeCardTitle: pxToRem(20),
   fontSizeH0: pxToRem(36),
   fontSizeH1: pxToRem(32),
   fontSizeH2: pxToRem(28),
@@ -147,6 +176,19 @@ const theme = {
   rgbBackgroundLight: '245 245 245',
 
   rgbAccent: '41 68 166', // #2944A6
+  rgbAccentSoft: '238 241 252', // #EEF1FC (tags, chips)
+  rgbSurface: '248 249 251', // #F8F9FB (chips on imagery)
+  shadowChip: '0 4px 8px rgb(20 30 80 / 0.12)',
+  shadowCard:
+    '0 1px 2px rgb(0 0 0 / 0.06), 0 22px 34px -14px rgb(40 30 20 / 0.4), 0 6px 10px -4px rgb(40 30 20 / 0.18)',
+  shadowPhoto:
+    '-1.5px 3px 9px rgb(0 0 0 / 0.1), -7.5px 15px 16.5px rgb(0 0 0 / 0.09), -16.5px 33px 22.5px rgb(0 0 0 / 0.05), -28.5px 60px 27px rgb(0 0 0 / 0.01)',
+  rgbInk: '29 29 31', // #1D1D1F (captions, journal copy)
+  rgbTextCaption: '141 141 141', // #8D8D8D
+  rgbPlaceholder: '221 221 221', // #DDDDDD (image placeholder)
+  rgbNameBlue: '0 43 186', // #002BBA (handwriting, doodles, journal nav)
+  rgbTrail: '170 181 236', // #AAB5EC (dotted flight paths)
+  rgbDoodle: '127 143 227', // #7F8FE3 (paper plane outline)
   colorAccent: 'rgb(var(--rgbAccent) / 1)',
 };
 

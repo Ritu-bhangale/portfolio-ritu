@@ -5,8 +5,8 @@ import summerFooter from 'assets/home/summer-footer.png';
 export const SEASON_NAMES = ['summer', 'monsoon', 'autumn', 'winter'];
 
 /**
- * Month → season index. Kept identical to the mapping in _app so server
- * (_document) and client agree on the active season.
+ * Month → season index. The single source of truth for which season the
+ * site is in; _app stores it in context as `seasonIndex`.
  *   Mar–Jun → summer · Jul–Sep → monsoon · Oct–Nov → autumn · else winter
  */
 export function getSeasonIndex(date = new Date()) {
@@ -35,14 +35,23 @@ const summer = {
   footerImage: summerFooter,
   footerTagline: 'Something felt interesting?',
   footerCta: 'Get in touch',
-  label: 'Monsoon',
   glyph: 'ऋतु',
 };
 
-const seasonThemes = [summer, summer, summer, summer];
+// Shown in the loader ("loading in Winter"). Index order matches SEASON_NAMES.
+const SEASON_LABELS = ['Summer', 'Monsoon', 'Autumn', 'Winter'];
 
+// Every season borrows the summer visuals until it gets its own, but always
+// carries its own name and label.
+const seasonThemes = SEASON_NAMES.map((name, i) => ({
+  ...summer,
+  name,
+  label: SEASON_LABELS[i],
+}));
+
+/** Theme for a season index; with no index yet, the season for today. */
 export function getSeasonTheme(seasonIndex) {
-  return seasonThemes[seasonIndex ?? 0] || summer;
+  return seasonThemes[seasonIndex ?? getSeasonIndex()];
 }
 
 export function getCurrentSeasonTheme(date = new Date()) {
